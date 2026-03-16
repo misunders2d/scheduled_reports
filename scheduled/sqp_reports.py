@@ -207,7 +207,7 @@ async def run_sqp_reports(date_asin_dict: dict[str | datetime, str | list]) -> l
 
         ba_uploads = {}
         for date_asin, report_document in report_documents.items():
-            if report_document.get("status", "") == "FATAL":
+            if report_document == "" or report_document.get("status", "") == "FATAL":
                 failed_reports.append(date_asin)
             else:
                 ba_uploads[date_asin] = asyncio.create_task(

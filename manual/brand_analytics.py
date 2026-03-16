@@ -1,11 +1,11 @@
 import asyncio
 
-import connection
 import pandas as pd
 import pandas_gbq
-
 from reports.process_reports import check_and_download_report
 from reports.report_types import brand_analytics_report
+
+import connection
 
 documents = []
 
@@ -37,7 +37,7 @@ confirmation = input("Upload to GBQ? (y/n): ")
 if confirmation.lower() != "y":
     print("Upload cancelled.")
     print(
-        f"Document id for reference: {response.payload["reportId"] if response is not None else "N/A"}"
+        f'Document id for reference: {response.payload["reportId"] if response is not None else "N/A"}'
     )
     exit()
 pandas_gbq.to_gbq(
