@@ -7,7 +7,7 @@ name = "scheduled-reports"
 version = "0.1.1"
 description = "Scheduled and manual reports"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "amazon-sp",
 ]
